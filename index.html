@@ -177,6 +177,39 @@
   @media (max-width: 1060px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 
+  /* ---------- Group bands ---------- */
+  .bands {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    gap: 16px;
+    margin: -14px 0 34px;
+  }
+  .bands:empty { display: none; }
+  .band {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.45s, transform 0.45s;
+  }
+  .band.is-on { opacity: 1; transform: none; }
+  .band .band-bracket {
+    height: 12px;
+    border: 1.5px solid var(--ink-faint);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    opacity: 0.65;
+  }
+  .band .band-label {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 9px;
+  }
+  @media (max-width: 1060px) { .bands { display: none; } }
+
   .slot { min-height: 340px; display: flex; }
 
   .ghost {
@@ -420,6 +453,8 @@
 
   <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
 
+  <div class="bands" id="bands" aria-live="polite"></div>
+
   <div class="controls">
     <button class="btn" id="revealBtn" type="button">Next Phase</button>
     <span class="progress" id="progress"></span>
@@ -468,6 +503,11 @@
       sub: "Four phases take the rollout from first platform connection to finished dashboards. Reveal the plan one phase at a time.",
       total: 17,
       cum: [4, 8, 12, 17],
+      groups: [
+        { label: "Data Ingestion", from: 0, to: 1 },
+        { label: "Logic", from: 2, to: 2 },
+        { label: "Consumption", from: 3, to: 3 }
+      ],
       footer: "MI Implementation · Paid media → Total Connect → Enrichment → Dashboards",
       phases: [
         {
@@ -562,6 +602,7 @@
 
   var tabs = document.getElementById("tabs");
   var grid = document.getElementById("grid");
+  var bands = document.getElementById("bands");
   var revealBtn = document.getElementById("revealBtn");
   var progress = document.getElementById("progress");
   var doneNote = document.getElementById("doneNote");
@@ -631,6 +672,14 @@
     );
   }
 
+  function updateBands() {
+    var revealed = revealedByPlan[active];
+    for (var i = 0; i < bands.children.length; i++) {
+      var el = bands.children[i];
+      el.classList.toggle("is-on", revealed > Number(el.dataset.to));
+    }
+  }
+
   function updateControls() {
     var plan = PLANS[active];
     var revealed = revealedByPlan[active];
@@ -663,6 +712,17 @@
       slot.innerHTML = i < revealed ? cardMarkup(active, i, false) : ghostMarkup(i);
       grid.appendChild(slot);
     });
+    bands.style.setProperty("--cols", plan.phases.length);
+    bands.innerHTML = "";
+    (plan.groups || []).forEach(function (g) {
+      var band = document.createElement("div");
+      band.className = "band";
+      band.dataset.to = g.to;
+      band.style.gridColumn = (g.from + 1) + " / " + (g.to + 2);
+      band.innerHTML = '<div class="band-bracket"></div><div class="band-label">' + g.label + "</div>";
+      bands.appendChild(band);
+    });
+    updateBands();
     var tabEls = tabs.children;
     for (var i = 0; i < tabEls.length; i++) {
       tabEls[i].classList.toggle("is-active", i === active);
@@ -689,6 +749,7 @@
     grid.children[revealed].innerHTML = cardMarkup(active, revealed, true);
     setWeeks(plan.cum[revealed], false);
     revealedByPlan[active] = revealed + 1;
+    updateBands();
     updateControls();
   });
 
