@@ -23,6 +23,7 @@
     --accent: #4E657E;
     --accent-hover: #435870;
     --done: #6E8B74;
+    --count: #B9722A;
     --shadow: 0 1px 2px rgba(43, 52, 64, 0.05), 0 8px 22px rgba(43, 52, 64, 0.06);
   }
   @media (prefers-color-scheme: dark) {
@@ -40,6 +41,7 @@
       --accent: #74889E;
       --accent-hover: #8296AC;
       --done: #7FA087;
+      --count: #E09B55;
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35);
     }
   }
@@ -57,6 +59,7 @@
     --accent: #74889E;
     --accent-hover: #8296AC;
     --done: #7FA087;
+    --count: #E09B55;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35);
   }
 
@@ -99,16 +102,40 @@
     max-width: 54ch;
     margin: 0 auto;
   }
+  .week-counter {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .week-counter .wk-num {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: clamp(40px, 5.5vw, 56px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--count);
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.2s;
+  }
+  .week-counter .wk-num.is-bump { transform: scale(1.12); }
+  .week-counter .wk-total {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
   .masthead-meta {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    margin-top: 14px;
+    margin-top: 8px;
     font-variant-numeric: tabular-nums;
   }
-  .masthead-meta b { color: var(--ink-soft); font-weight: 500; }
 
   /* ---------- Phase grid ---------- */
   .grid {
@@ -341,13 +368,17 @@
     <span class="eyebrow">Marketing Cloud Intelligence</span>
     <h1>MI Implementation Plan</h1>
     <p class="masthead-sub">Four phases take the rollout from first platform connection to finished dashboards. Reveal the plan one phase at a time.</p>
-    <p class="masthead-meta"><b>17 weeks</b> &nbsp;·&nbsp; <b>4 phases</b></p>
+    <div class="week-counter" aria-live="polite">
+      <span class="wk-num" id="weekNum">0</span>
+      <span class="wk-total">/ 17 weeks planned</span>
+    </div>
+    <p class="masthead-meta">4 phases</p>
   </header>
 
   <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
 
   <div class="controls">
-    <button class="btn" id="revealBtn" type="button">Reveal phase 1</button>
+    <button class="btn" id="revealBtn" type="button">Next Phase</button>
     <span class="progress" id="progress">0 of 4 phases revealed</span>
     <span class="done-note" id="doneNote">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -421,11 +452,35 @@
     }
   ];
 
+  var CUM_WEEKS = [4, 8, 12, 17];
   var grid = document.getElementById("grid");
   var revealBtn = document.getElementById("revealBtn");
   var progress = document.getElementById("progress");
   var doneNote = document.getElementById("doneNote");
+  var weekNum = document.getElementById("weekNum");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealed = 0;
+  var shownWeeks = 0;
+  var countTimer = null;
+
+  function setWeeks(target) {
+    if (countTimer) { clearInterval(countTimer); countTimer = null; }
+    if (reduceMotion || target <= shownWeeks) {
+      shownWeeks = target;
+      weekNum.textContent = target;
+      return;
+    }
+    weekNum.classList.add("is-bump");
+    countTimer = setInterval(function () {
+      shownWeeks++;
+      weekNum.textContent = shownWeeks;
+      if (shownWeeks >= target) {
+        clearInterval(countTimer);
+        countTimer = null;
+        setTimeout(function () { weekNum.classList.remove("is-bump"); }, 150);
+      }
+    }, 120);
+  }
 
   PHASES.forEach(function (p, i) {
     var slot = document.createElement("div");
@@ -461,7 +516,7 @@
       revealBtn.classList.add("btn-ghost");
       doneNote.style.display = "inline-flex";
     } else {
-      revealBtn.textContent = revealed === 0 ? "Reveal phase 1" : "Reveal phase " + (revealed + 1);
+      revealBtn.textContent = "Next Phase";
       revealBtn.classList.remove("btn-ghost");
       doneNote.style.display = "none";
     }
@@ -474,6 +529,7 @@
       slots[i].innerHTML =
         '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
     }
+    setWeeks(0);
     updateControls();
   }
 
@@ -483,6 +539,7 @@
       return;
     }
     grid.children[revealed].innerHTML = cardMarkup(revealed);
+    setWeeks(CUM_WEEKS[revealed]);
     revealed++;
     updateControls();
   });
