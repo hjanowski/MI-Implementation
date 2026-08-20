@@ -7,522 +7,328 @@
 <meta name="description" content="Interactive 17-week Marketing Cloud Intelligence implementation roadmap — four phases from paid-media connections to custom dashboards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F5F7FB;
+    --bg: #F1F3F5;
     --surface: #FFFFFF;
-    --surface-2: #EDF1F7;
-    --ink: #101B2D;
-    --ink-soft: #4A5A73;
-    --ink-faint: #7C8BA3;
-    --line: #DCE3EE;
-    --accent: #2653F1;
-    --accent-soft: #E4EAFE;
-    --accent-ink: #1B3DB8;
-    --amber: #F5A524;
-    --amber-soft: #FDF0D9;
-    --green: #12A150;
-    --green-soft: #DDF3E7;
-    --glow: rgba(38, 83, 241, 0.28);
-    --shadow: 0 1px 2px rgba(16, 27, 45, 0.05), 0 12px 32px rgba(16, 27, 45, 0.08);
-    --track: #E3E9F3;
+    --surface-2: #F7F8FA;
+    --ink: #2B3440;
+    --ink-soft: #5A6675;
+    --ink-faint: #8B95A3;
+    --line: #DFE3E8;
+    --line-soft: #E9ECF0;
+    --pill: #5D6B7A;
+    --pill-ink: #F4F6F8;
+    --accent: #4E657E;
+    --accent-hover: #435870;
+    --done: #6E8B74;
+    --shadow: 0 1px 2px rgba(43, 52, 64, 0.05), 0 8px 22px rgba(43, 52, 64, 0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0B1220;
-      --surface: #121C30;
-      --surface-2: #182440;
-      --ink: #EDF2FA;
-      --ink-soft: #A6B4CC;
-      --ink-faint: #6D7E9C;
-      --line: #263452;
-      --accent: #5B82FF;
-      --accent-soft: #1A2A55;
-      --accent-ink: #9AB3FF;
-      --amber: #FFB224;
-      --amber-soft: #3A2E12;
-      --green: #2FC37E;
-      --green-soft: #12301F;
-      --glow: rgba(91, 130, 255, 0.35);
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 36px rgba(0, 0, 0, 0.45);
-      --track: #1C2843;
+      --bg: #171B21;
+      --surface: #1F252D;
+      --surface-2: #262D37;
+      --ink: #E2E7ED;
+      --ink-soft: #A3AEBB;
+      --ink-faint: #6E7987;
+      --line: #323A45;
+      --line-soft: #2A313B;
+      --pill: #48545F;
+      --pill-ink: #E2E7ED;
+      --accent: #74889E;
+      --accent-hover: #8296AC;
+      --done: #7FA087;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35);
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0B1220;
-    --surface: #121C30;
-    --surface-2: #182440;
-    --ink: #EDF2FA;
-    --ink-soft: #A6B4CC;
-    --ink-faint: #6D7E9C;
-    --line: #263452;
-    --accent: #5B82FF;
-    --accent-soft: #1A2A55;
-    --accent-ink: #9AB3FF;
-    --amber: #FFB224;
-    --amber-soft: #3A2E12;
-    --green: #2FC37E;
-    --green-soft: #12301F;
-    --glow: rgba(91, 130, 255, 0.35);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 36px rgba(0, 0, 0, 0.45);
-    --track: #1C2843;
+    --bg: #171B21;
+    --surface: #1F252D;
+    --surface-2: #262D37;
+    --ink: #E2E7ED;
+    --ink-soft: #A3AEBB;
+    --ink-faint: #6E7987;
+    --line: #323A45;
+    --line-soft: #2A313B;
+    --pill: #48545F;
+    --pill-ink: #E2E7ED;
+    --accent: #74889E;
+    --accent-hover: #8296AC;
+    --done: #7FA087;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.35);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.55;
     min-height: 100vh;
   }
   .wrap {
-    max-width: 1080px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 48px 24px 72px;
+    padding: 52px 24px 64px;
   }
 
   /* ---------- Header ---------- */
-  .masthead {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
+  .masthead { text-align: center; margin-bottom: 40px; }
   .eyebrow {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--accent-ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 22px;
-    height: 2px;
-    background: var(--accent);
+    color: var(--ink-faint);
   }
   h1 {
     font-family: "Archivo", "Segoe UI", system-ui, sans-serif;
-    font-size: clamp(30px, 4.6vw, 46px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
     text-wrap: balance;
-    margin-top: 10px;
+    margin: 10px 0 8px;
   }
   .masthead-sub {
     color: var(--ink-soft);
-    margin-top: 10px;
-    max-width: 46ch;
+    max-width: 54ch;
+    margin: 0 auto;
   }
-  .meta-stack {
-    display: flex;
-    gap: 12px;
-  }
-  .meta-tile {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px 18px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .meta-tile .num {
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 26px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-  .meta-tile .lbl {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  /* ---------- Timeline ---------- */
-  .timeline {
-    margin-bottom: 36px;
-  }
-  .timeline-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 14px;
-  }
-  .timeline-title {
+  .masthead-meta {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-faint);
-  }
-  .weeks-done {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink-soft);
+    margin-top: 14px;
     font-variant-numeric: tabular-nums;
   }
-  .weeks-done strong { color: var(--accent-ink); font-weight: 600; }
+  .masthead-meta b { color: var(--ink-soft); font-weight: 500; }
 
-  .track {
+  /* ---------- Phase grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 34px;
+  }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  .slot { min-height: 340px; display: flex; }
+
+  .ghost {
+    flex: 1;
+    border: 1.5px dashed var(--line);
+    border-radius: 16px;
     display: flex;
-    gap: 6px;
-  }
-  .segment {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 12px;
-    padding: 14px 14px 12px;
-    cursor: pointer;
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-    font-family: inherit;
-    color: inherit;
-    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-  }
-  .segment:hover { border-color: var(--accent); }
-  .segment:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .segment .seg-phase {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-  }
-  .segment .seg-name {
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: 14.5px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    margin: 6px 0 10px;
-    min-height: 2.5em;
-  }
-  .segment .seg-bar {
-    height: 6px;
-    border-radius: 3px;
-    background: var(--track);
-    overflow: hidden;
-    position: relative;
-  }
-  .segment .seg-fill {
-    position: absolute;
-    inset: 0;
-    border-radius: 3px;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
-    background: var(--accent);
-  }
-  .segment .seg-badge {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1.5px solid var(--line);
-    display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex: none;
-    transition: background 0.3s, border-color 0.3s;
+    gap: 8px;
+    color: var(--ink-faint);
   }
-  .segment .seg-badge svg {
-    width: 9px;
-    height: 9px;
-    stroke: #fff;
-    stroke-width: 2.6;
-    fill: none;
-    opacity: 0;
-    transition: opacity 0.3s;
+  .ghost .g-num {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    opacity: 0.45;
   }
-
-  .segment.is-done { border-color: var(--green); }
-  .segment.is-done .seg-fill { transform: scaleX(1); background: var(--green); }
-  .segment.is-done .seg-badge { background: var(--green); border-color: var(--green); }
-  .segment.is-done .seg-badge svg { opacity: 1; }
-  .segment.is-done .seg-phase { color: var(--green); }
-
-  .segment.is-active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 24px var(--glow);
-    transform: translateY(-2px);
-  }
-  .segment.is-active .seg-fill {
-    transform: scaleX(1);
-    background: linear-gradient(90deg, var(--accent), var(--amber));
-    background-size: 200% 100%;
-    animation: sheen 2.4s linear infinite;
-  }
-  .segment.is-active .seg-phase { color: var(--accent-ink); }
-  .segment.is-active .seg-badge { border-color: var(--accent); background: var(--accent); }
-  .segment.is-active .seg-badge::after {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #fff;
-  }
-  @keyframes sheen {
-    from { background-position: 0% 0; }
-    to { background-position: -200% 0; }
-  }
-
-  .week-scale {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
+  .ghost .g-lbl {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.7;
   }
 
-  /* ---------- Detail panel ---------- */
-  .stage {
+  .card {
+    flex: 1;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
     box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .stage-inner {
-    padding: 32px 36px 28px;
-    transition: opacity 0.28s, transform 0.28s;
-  }
-  .stage-inner.is-leaving { opacity: 0; transform: translateX(-14px); }
-  .stage-inner.is-entering { opacity: 0; transform: translateX(14px); transition: none; }
-
-  .stage-kicker {
+    padding: 0 20px 20px;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    position: relative;
   }
-  .stage-kicker .phase-tag {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    background: var(--accent-soft);
-    border-radius: 999px;
-    padding: 5px 12px;
-  }
-  .stage-kicker .weeks-tag {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    font-variant-numeric: tabular-nums;
-  }
-  .stage h2 {
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    text-wrap: balance;
-    margin: 14px 0 8px;
-  }
-  .stage-summary {
-    color: var(--ink-soft);
-    max-width: 62ch;
+  .card.is-new { animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
   }
 
-  .stage-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 26px;
-  }
-  .stage-col {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
-  }
-  .stage-col h3 {
+  .pill {
+    align-self: center;
+    transform: translateY(-50%);
+    background: var(--pill);
+    color: var(--pill-ink);
     font-family: "Spline Sans Mono", ui-monospace, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 6px 16px;
+    white-space: nowrap;
+  }
+  .card h2 {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    margin-top: 2px;
+  }
+  .card .weeks {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
-    margin-bottom: 12px;
+    text-align: center;
+    margin: 4px 0 16px;
+    font-variant-numeric: tabular-nums;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13.5px;
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+    margin-bottom: 16px;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 52px;
+  }
+  .logo .tile {
+    width: 40px;
+    height: 40px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo svg { width: 22px; height: 22px; display: block; }
+  .logo .lbl {
+    font-size: 9.5px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--ink-faint);
     font-weight: 500;
   }
-  .needs { list-style: none; display: grid; gap: 10px; }
-  .needs li {
-    display: flex;
+
+  .card .info {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
+    margin-top: auto;
+    display: grid;
     gap: 10px;
-    font-size: 14.5px;
+  }
+  .info h3 {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+  .info p, .info li {
+    font-size: 13px;
+    line-height: 1.5;
     color: var(--ink-soft);
   }
-  .needs li::before {
+  .info ul { list-style: none; display: grid; gap: 5px; }
+  .info li { padding-left: 14px; position: relative; }
+  .info li::before {
     content: "";
-    flex: none;
-    width: 7px;
-    height: 7px;
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: var(--amber);
-    margin-top: 7px;
+    background: var(--ink-faint);
   }
 
   /* ---------- Controls ---------- */
   .controls {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    border-top: 1px solid var(--line);
-    padding: 18px 36px;
-    background: var(--surface);
+    gap: 12px;
   }
-  .dots { display: flex; gap: 8px; }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--track);
-    transition: background 0.3s, width 0.3s;
-  }
-  .dot.is-done { background: var(--green); }
-  .dot.is-active { background: var(--accent); width: 24px; }
-
   .btn {
     appearance: none;
     font-family: "Archivo", system-ui, sans-serif;
     font-size: 14.5px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.01em;
     border-radius: 10px;
-    padding: 11px 22px;
+    padding: 12px 28px;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: transform 0.15s, box-shadow 0.25s, background 0.2s, opacity 0.2s;
-  }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .btn-primary {
     background: var(--accent);
     color: #fff;
-    box-shadow: 0 6px 18px var(--glow);
+    transition: background 0.2s, transform 0.15s, opacity 0.2s;
   }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px var(--glow); }
-  .btn-primary:active { transform: translateY(0); }
-  .btn-ghost {
+  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn:active { transform: none; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn.btn-ghost {
     background: transparent;
     color: var(--ink-soft);
     border-color: var(--line);
   }
-  .btn-ghost:hover { border-color: var(--ink-faint); color: var(--ink); }
-  .btn-ghost:disabled { opacity: 0.4; cursor: default; }
-  .btn-ghost:disabled:hover { border-color: var(--line); color: var(--ink-soft); }
-  .btn-group { display: flex; gap: 10px; }
+  .btn.btn-ghost:hover { color: var(--ink); border-color: var(--ink-faint); background: transparent; }
 
-  /* ---------- Completion ---------- */
-  .finale { text-align: center; padding: 46px 36px 40px; }
-  .finale .halo {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    background: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 0 10px var(--green-soft);
-  }
-  .finale .halo svg { width: 30px; height: 30px; stroke: #fff; stroke-width: 2.4; fill: none; }
-  .finale h2 {
-    font-family: "Archivo", system-ui, sans-serif;
-    font-size: clamp(24px, 3.4vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .finale p { color: var(--ink-soft); max-width: 52ch; margin: 0 auto 24px; }
-  .finale-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px;
-    max-width: 860px;
-    margin: 0 auto 28px;
-    text-align: left;
-  }
-  .finale-list li {
-    background: var(--green-soft);
-    border: 1px solid var(--green);
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-  .finale-list svg { width: 14px; height: 14px; stroke: var(--green); stroke-width: 2.6; fill: none; flex: none; }
-
-  footer {
-    margin-top: 28px;
-    text-align: center;
+  .progress {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .done-note {
+    color: var(--done);
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .done-note svg { width: 14px; height: 14px; stroke: var(--done); stroke-width: 2.4; fill: none; }
+
+  footer {
+    margin-top: 44px;
+    text-align: center;
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 11px;
     letter-spacing: 0.08em;
     color: var(--ink-faint);
   }
 
-  @media (max-width: 800px) {
-    .track { flex-direction: column; }
-    .track .segment { width: 100% !important; }
-    .segment .seg-name { min-height: 0; }
-    .week-scale { display: none; }
-    .stage-grid { grid-template-columns: 1fr; }
-    .stage-inner { padding: 26px 22px 22px; }
-    .controls { padding: 16px 22px; flex-wrap: wrap; }
-  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001s !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.001s !important;
     }
   }
@@ -532,246 +338,156 @@
 <div class="wrap">
 
   <header class="masthead">
-    <div>
-      <span class="eyebrow">Marketing Cloud Intelligence</span>
-      <h1>MI Implementation Plan</h1>
-      <p class="masthead-sub">Four phases take you from first platform connection to finished dashboards. Click through the plan to see what happens in each phase — and what we need from your team.</p>
-    </div>
-    <div class="meta-stack">
-      <div class="meta-tile"><div class="num">17</div><div class="lbl">Weeks</div></div>
-      <div class="meta-tile"><div class="num">4</div><div class="lbl">Phases</div></div>
-    </div>
+    <span class="eyebrow">Marketing Cloud Intelligence</span>
+    <h1>MI Implementation Plan</h1>
+    <p class="masthead-sub">Four phases take the rollout from first platform connection to finished dashboards. Reveal the plan one phase at a time.</p>
+    <p class="masthead-meta"><b>17 weeks</b> &nbsp;·&nbsp; <b>4 phases</b></p>
   </header>
 
-  <section class="timeline" aria-label="Implementation timeline">
-    <div class="timeline-head">
-      <span class="timeline-title">Timeline · 17 weeks</span>
-      <span class="weeks-done" id="weeksDone"></span>
-    </div>
-    <div class="track" id="track"></div>
-    <div class="week-scale" aria-hidden="true">
-      <span>W1</span><span>W5</span><span>W9</span><span>W13</span><span>W17</span>
-    </div>
-  </section>
+  <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
 
-  <section class="stage" aria-label="Phase details">
-    <div class="stage-inner" id="stageInner" aria-live="polite"></div>
-    <div class="controls" id="controls">
-      <button class="btn btn-ghost" id="backBtn" type="button">&#8592; Back</button>
-      <div class="dots" id="dots" aria-hidden="true"></div>
-      <button class="btn btn-primary" id="nextBtn" type="button">Complete phase &#8594;</button>
-    </div>
-  </section>
+  <div class="controls">
+    <button class="btn" id="revealBtn" type="button">Reveal phase 1</button>
+    <span class="progress" id="progress">0 of 4 phases revealed</span>
+    <span class="done-note" id="doneNote">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All phases revealed · 17 weeks end to end
+    </span>
+  </div>
 
-  <footer>MI Implementation &middot; Paid media &rarr; TotalConnect &rarr; Enrichment &rarr; Dashboards</footer>
+  <footer>MI Implementation &middot; Paid media &rarr; Total Connect &rarr; Enrichment &rarr; Dashboards</footer>
 </div>
 
 <script>
+  /* ---- Inline logo marks (simplified brand shapes, 24x24) ---- */
+  var LOGOS = {
+    linkedin: '<svg viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#0A66C2"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff">in</text></svg>',
+    meta: '<svg viewBox="0 0 24 24" role="img" aria-label="Meta"><path d="M6.9 7.6c-2.1 0-3.7 2-3.7 4.5s1.4 4.3 3.1 4.3c1.5 0 2.5-1.3 4.4-4.6l1.3-2.1c1.9-3.3 2.9-4.6 4.4-4.6' fill="none" stroke="#0081FB" stroke-width="2.1" stroke-linecap="round"/><path d="M17.1 7.6c2.1 0 3.7 2 3.7 4.5s-1.4 4.3-3.1 4.3c-1.5 0-2.5-1.3-4.4-4.6l-1.3-2.1C10.1 6.4 9.1 5.1 7.6 5.1" fill="none" stroke="#0081FB" stroke-width="2.1" stroke-linecap="round"/></svg>',
+    ga4: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Analytics 4"><rect x="15.4" y="3" width="5.6" height="18" rx="2.8" fill="#F9AB00"/><rect x="9.2" y="9.5" width="5.6" height="11.5" rx="2.8" fill="#E37400"/><circle cx="5.8" cy="18.2" r="2.8" fill="#E37400"/></svg>',
+    gads: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Ads"><circle cx="5.4" cy="18" r="3.2" fill="#34A853"/><rect x="8.9" y="3.2" width="6.2" height="17.4" rx="3.1" fill="#FBBC04" transform="rotate(-30 12 12)"/><rect x="8.9" y="3.2" width="6.2" height="17.4" rx="3.1" fill="#4285F4" transform="rotate(30 12 12)"/></svg>',
+    gsc: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Search Console"><circle cx="10.2" cy="10.2" r="6" fill="none" stroke="#4285F4" stroke-width="2.4"/><line x1="14.8" y1="14.8" x2="20.4" y2="20.4" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.2" cy="10.2" r="2.2" fill="#FBBC04"/></svg>',
+    csv: '<svg viewBox="0 0 24 24" role="img" aria-label="CSV files"><path d="M6 2h8.5L19 6.5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" fill="#1D6F42"/><path d="M14.5 2 19 6.5h-4.5Z" fill="#3C9268"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#fff">CSV</text></svg>',
+    s3: '<svg viewBox="0 0 24 24" role="img" aria-label="Amazon S3"><path d="M4.6 6.5h14.8l-1.9 13.1a2.2 2.2 0 0 1-2.2 1.9H8.7a2.2 2.2 0 0 1-2.2-1.9Z" fill="#C8511B"/><ellipse cx="12" cy="6.3" rx="7.4" ry="2.6" fill="#E6683C"/><ellipse cx="12" cy="13.4" rx="3.1" ry="4.6" fill="#F5F0EC" opacity="0.9"/></svg>',
+    sheets: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Sheets"><path d="M6 2h8.5L19 6.5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" fill="#188038"/><path d="M14.5 2 19 6.5h-4.5Z" fill="#4CA96B"/><path d="M8 11h8v7H8Zm0 2.3h8M8 15.7h8M11.2 11v7" stroke="#fff" stroke-width="1" fill="none"/></svg>',
+    sftp: '<svg viewBox="0 0 24 24" role="img" aria-label="SFTP"><path d="M2.8 6.2A1.8 1.8 0 0 1 4.6 4.4h4.6l2 2h8.2a1.8 1.8 0 0 1 1.8 1.8v10a1.8 1.8 0 0 1-1.8 1.8H4.6a1.8 1.8 0 0 1-1.8-1.8Z" fill="#4A80B8"/><path d="M12 17v-6m0 0-2.6 2.6M12 11l2.6 2.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    calc: '<svg viewBox="0 0 24 24" role="img" aria-label="Calculated fields"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#4A80B8"/><rect x="6.5" y="5" width="11" height="4" rx="1" fill="#DCE8F4"/><g fill="#DCE8F4"><circle cx="8.4" cy="13" r="1.4"/><circle cx="12" cy="13" r="1.4"/><circle cx="15.6" cy="13" r="1.4"/><circle cx="8.4" cy="17.4" r="1.4"/><circle cx="12" cy="17.4" r="1.4"/><circle cx="15.6" cy="17.4" r="1.4"/></g></svg>',
+    flow: '<svg viewBox="0 0 24 24" role="img" aria-label="Patterns and campaign grouping"><rect x="7" y="2.5" width="10" height="5" rx="1.4" fill="#4A80B8"/><rect x="2.5" y="16.5" width="8" height="5" rx="1.4" fill="#5FA173"/><rect x="13.5" y="16.5" width="8" height="5" rx="1.4" fill="#D9924A"/><path d="M12 7.5v4.5M12 12H6.5v4.5M12 12h5.5v4.5" stroke="#8B95A3" stroke-width="1.5" fill="none"/></svg>',
+    dash1: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with bar charts"><rect x="2.5" y="3.5" width="19" height="17" rx="2" fill="none" stroke="#4A80B8" stroke-width="1.7"/><line x1="2.5" y1="7.5" x2="21.5" y2="7.5" stroke="#4A80B8" stroke-width="1.7"/><rect x="6" y="14" width="2.6" height="4.5" fill="#4A80B8"/><rect x="10.7" y="11.5" width="2.6" height="7" fill="#D9924A"/><rect x="15.4" y="13" width="2.6" height="5.5" fill="#5FA173"/></svg>',
+    dash2: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with trend line"><rect x="2.5" y="3.5" width="19" height="17" rx="2" fill="none" stroke="#5FA173" stroke-width="1.7"/><line x1="2.5" y1="7.5" x2="21.5" y2="7.5" stroke="#5FA173" stroke-width="1.7"/><path d="m5.5 17 4-4 3 2.2 5.5-5.2" fill="none" stroke="#D9924A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="10" r="1.4" fill="#D9924A"/></svg>'
+  };
+
+  function logo(key, label) {
+    return '<span class="logo"><span class="tile">' + LOGOS[key] + '</span><span class="lbl">' + label + "</span></span>";
+  }
+
   var PHASES = [
     {
-      name: "Paid Media — API Based",
-      short: "Paid Media · API Based",
+      title: "Paid Media — API Based",
       weeks: "3–4 weeks",
-      span: "Weeks 1–4",
-      widthPct: 23.5,
-      summary: "Connect the paid-media platforms that offer native APIs and start streaming performance data straight into MI.",
-      scopeLabel: "Example connections",
-      scope: ["LinkedIn", "Meta", "GA4", "Google Ads", "Google Search Console"],
-      needs: [
-        "Users with credentials for the platforms above who can authenticate connections"
+      logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"], ["gsc", "Search Console"]],
+      sections: [
+        { h: "Requirements", list: ["Users with credentials for the platforms above who can authenticate connections"] }
       ]
     },
     {
-      name: "Paid Media — Total Connect",
-      short: "Paid Media · Total Connect",
+      title: "Paid Media — Total Connect",
       weeks: "3–4 weeks",
-      span: "Weeks 5–8",
-      widthPct: 23.5,
-      summary: "Bring in the sources without native APIs through Total Connect — flat files, cloud storage and file-transfer services.",
-      scopeLabel: "Example sources",
-      scope: ["CSV files", "S3", "Google Sheets", "SFTP"],
-      needs: [
-        "Users with an understanding of these data sources and their structures",
-        "Data Cloud Architect permissions",
-        "Permissions to storage and/or file transfer services"
+      logos: [["csv", "CSV files"], ["s3", "S3"], ["sheets", "Google Sheets"], ["sftp", "SFTP"]],
+      sections: [
+        { h: "Requirements", list: [
+          "Users with an understanding of these data sources and their structures",
+          "Data Cloud Architect permissions",
+          "Permissions to storage and/or file transfer services"
+        ] }
       ]
     },
     {
-      name: "Enrichment, Patterns, Anchor Campaigns & Calculated Fields",
-      short: "Enrichment · Patterns · Calculated Fields",
+      title: "Enrichment / Patterns / Anchor Campaigns / Calculated Fields",
       weeks: "4 weeks",
-      span: "Weeks 9–12",
-      widthPct: 23.5,
-      summary: "Creating calculations on our semantic data model — enrichment, patterns, anchor campaigns and calculated fields that turn raw connections into a governed model.",
-      scopeLabel: "Focus",
-      scope: ["Enrichment", "Patterns", "Anchor campaigns", "Calculated fields"],
-      needs: [
-        "Data specialists — people who know your naming conventions and governance, and have an opinion on the logic by which you want to group your campaigns"
+      logos: [["calc", "Calculations"], ["flow", "Groupings"]],
+      sections: [
+        { h: "Action", text: "Creating calculations on our SDM." },
+        { h: "Requirements", list: ["Data specialists — those who know your naming conventions and governance, with an opinion on the logic for grouping your campaigns"] }
       ]
     },
     {
-      name: "Custom Dashboards",
-      short: "Custom Dashboards",
+      title: "Custom Dashboards",
       weeks: "3–5 weeks",
-      span: "Weeks 13–17",
-      widthPct: 29.5,
-      summary: "Building the required dashboards on top of the finished model, so every team sees the data the way it needs to.",
-      scopeLabel: "Focus",
-      scope: ["Required dashboards", "Visualization standards", "Consumption &amp; sharing"],
-      needs: [
-        "Those who define how data is visualized and consumed"
+      logos: [["dash1", "Dashboards"], ["dash2", "Reports"]],
+      sections: [
+        { h: "Action", text: "Building required dashboards." },
+        { h: "Requirements", list: ["Those who define how data is visualized and consumed"] }
       ]
     }
   ];
 
-  var CUM_WEEKS = [4, 8, 12, 17];
-  var current = 0;      // index of the active phase
-  var finished = false; // all phases completed
-
-  var track = document.getElementById("track");
-  var stageInner = document.getElementById("stageInner");
-  var dots = document.getElementById("dots");
-  var backBtn = document.getElementById("backBtn");
-  var nextBtn = document.getElementById("nextBtn");
-  var weeksDone = document.getElementById("weeksDone");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var grid = document.getElementById("grid");
+  var revealBtn = document.getElementById("revealBtn");
+  var progress = document.getElementById("progress");
+  var doneNote = document.getElementById("doneNote");
+  var revealed = 0;
 
   PHASES.forEach(function (p, i) {
-    var seg = document.createElement("button");
-    seg.type = "button";
-    seg.className = "segment";
-    seg.style.width = p.widthPct + "%";
-    seg.setAttribute("aria-label", "Phase " + (i + 1) + ": " + p.name + " (" + p.weeks + ")");
-    seg.innerHTML =
-      '<span class="seg-phase"><span>Phase ' + (i + 1) + " · " + p.weeks + '</span><span class="seg-badge">' + CHECK + "</span></span>" +
-      '<span class="seg-name">' + p.short + "</span>" +
-      '<span class="seg-bar"><span class="seg-fill"></span></span>';
-    seg.addEventListener("click", function () { goTo(i); });
-    track.appendChild(seg);
-
-    var d = document.createElement("span");
-    d.className = "dot";
-    dots.appendChild(d);
+    var slot = document.createElement("div");
+    slot.className = "slot";
+    slot.innerHTML =
+      '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
+    grid.appendChild(slot);
   });
 
-  function stageMarkup(i) {
+  function cardMarkup(i) {
     var p = PHASES[i];
+    var info = p.sections.map(function (s) {
+      var body = s.text
+        ? "<p>" + s.text + "</p>"
+        : "<ul>" + s.list.map(function (li) { return "<li>" + li + "</li>"; }).join("") + "</ul>";
+      return "<div><h3>" + s.h + "</h3>" + body + "</div>";
+    }).join("");
     return (
-      '<div class="stage-kicker">' +
-        '<span class="phase-tag">Phase ' + (i + 1) + " of 4</span>" +
-        '<span class="weeks-tag">' + p.weeks + " · " + p.span + "</span>" +
-      "</div>" +
-      "<h2>" + p.name + "</h2>" +
-      '<p class="stage-summary">' + p.summary + "</p>" +
-      '<div class="stage-grid">' +
-        '<div class="stage-col"><h3>' + p.scopeLabel + '</h3><div class="chips">' +
-          p.scope.map(function (s) { return '<span class="chip">' + s + "</span>"; }).join("") +
-        "</div></div>" +
-        '<div class="stage-col"><h3>What we need from you</h3><ul class="needs">' +
-          p.needs.map(function (n) { return "<li>" + n + "</li>"; }).join("") +
-        "</ul></div>" +
-      "</div>"
+      '<article class="card is-new">' +
+        '<span class="pill">Phase ' + (i + 1) + "</span>" +
+        "<h2>" + p.title + "</h2>" +
+        '<p class="weeks">' + p.weeks + "</p>" +
+        '<div class="logos">' + p.logos.map(function (l) { return logo(l[0], l[1]); }).join("") + "</div>" +
+        '<div class="info">' + info + "</div>" +
+      "</article>"
     );
   }
 
-  function finaleMarkup() {
-    return (
-      '<div class="finale">' +
-        '<div class="halo">' + CHECK + "</div>" +
-        "<h2>Implementation complete</h2>" +
-        "<p>All four phases are done — 17 weeks from first API connection to finished dashboards. MI is live and in your team's hands.</p>" +
-        '<ul class="finale-list">' +
-          PHASES.map(function (p) { return "<li>" + CHECK + "<span>" + p.short + "</span></li>"; }).join("") +
-        "</ul>" +
-        '<button class="btn btn-primary" id="restartBtn" type="button">Restart the plan</button>' +
-      "</div>"
-    );
-  }
-
-  function render(direction) {
-    var segs = track.children;
-    for (var i = 0; i < segs.length; i++) {
-      var doneSeg = finished || i < current;
-      segs[i].classList.toggle("is-done", doneSeg);
-      segs[i].classList.toggle("is-active", !finished && i === current);
-      if (!finished && i === current) {
-        segs[i].setAttribute("aria-current", "step");
-      } else {
-        segs[i].removeAttribute("aria-current");
-      }
-      dots.children[i].classList.toggle("is-done", doneSeg);
-      dots.children[i].classList.toggle("is-active", !finished && i === current);
-    }
-
-    var wk = finished ? 17 : (current === 0 ? 0 : CUM_WEEKS[current - 1]);
-    weeksDone.innerHTML = "<strong>" + wk + "</strong> / 17 weeks complete";
-
-    var html = finished ? finaleMarkup() : stageMarkup(current);
-    if (reduceMotion) {
-      stageInner.innerHTML = html;
-      afterSwap();
+  function updateControls() {
+    progress.textContent = revealed + " of 4 phases revealed";
+    if (revealed >= PHASES.length) {
+      revealBtn.textContent = "Start over";
+      revealBtn.classList.add("btn-ghost");
+      doneNote.style.display = "inline-flex";
     } else {
-      stageInner.classList.add("is-leaving");
-      setTimeout(function () {
-        stageInner.innerHTML = html;
-        stageInner.classList.remove("is-leaving");
-        stageInner.classList.add("is-entering");
-        void stageInner.offsetWidth;
-        stageInner.classList.remove("is-entering");
-        stageInner.style.transform = "";
-        afterSwap();
-      }, direction === "none" ? 0 : 200);
-    }
-
-    document.getElementById("controls").style.display = finished ? "none" : "flex";
-    backBtn.disabled = current === 0 && !finished;
-    nextBtn.innerHTML = current === PHASES.length - 1 ? "Finish plan " + "&#10003;" : "Complete phase &#8594;";
-  }
-
-  function afterSwap() {
-    var restart = document.getElementById("restartBtn");
-    if (restart) {
-      restart.addEventListener("click", function () {
-        finished = false;
-        current = 0;
-        render("back");
-      });
+      revealBtn.textContent = revealed === 0 ? "Reveal phase 1" : "Reveal phase " + (revealed + 1);
+      revealBtn.classList.remove("btn-ghost");
+      doneNote.style.display = "none";
     }
   }
 
-  function goTo(i) {
-    var dir = i >= current ? "next" : "back";
-    finished = false;
-    current = i;
-    render(dir);
+  function reset() {
+    revealed = 0;
+    var slots = grid.children;
+    for (var i = 0; i < slots.length; i++) {
+      slots[i].innerHTML =
+        '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
+    }
+    updateControls();
   }
 
-  nextBtn.addEventListener("click", function () {
-    if (current < PHASES.length - 1) {
-      current++;
-      render("next");
-    } else {
-      finished = true;
-      render("next");
+  revealBtn.addEventListener("click", function () {
+    if (revealed >= PHASES.length) {
+      reset();
+      return;
     }
-  });
-  backBtn.addEventListener("click", function () {
-    if (finished) {
-      finished = false;
-      render("back");
-    } else if (current > 0) {
-      current--;
-      render("back");
-    }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight" && !finished) nextBtn.click();
-    if (e.key === "ArrowLeft") backBtn.click();
+    grid.children[revealed].innerHTML = cardMarkup(revealed);
+    revealed++;
+    updateControls();
   });
 
-  render("none");
+  updateControls();
 </script>
 </body>
 </html>
