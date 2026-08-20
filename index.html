@@ -168,14 +168,20 @@
   }
 
   /* ---------- Phase grid ---------- */
+  .board {
+    overflow-x: auto;
+    margin: -16px -24px 0;
+    padding: 16px 24px 0;
+  }
+  .board-inner {
+    min-width: calc(var(--cols, 4) * 225px + (var(--cols, 4) - 1) * 16px);
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(var(--cols, 4), 1fr);
     gap: 16px;
     margin-bottom: 34px;
   }
-  @media (max-width: 1060px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 
   /* ---------- Group bands ---------- */
   .bands {
@@ -208,7 +214,6 @@
     text-align: center;
     margin-top: 9px;
   }
-  @media (max-width: 1060px) { .bands { display: none; } }
 
   .slot { min-height: 340px; display: flex; }
 
@@ -451,9 +456,10 @@
     <p class="masthead-meta" id="phaseCount">4 phases</p>
   </header>
 
-  <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
-
-  <div class="bands" id="bands" aria-live="polite"></div>
+  <div class="board"><div class="board-inner" id="boardInner">
+    <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
+    <div class="bands" id="bands" aria-live="polite"></div>
+  </div></div>
 
   <div class="controls">
     <button class="btn" id="revealBtn" type="button">Next Phase</button>
@@ -704,7 +710,7 @@
     wkTotal.textContent = "/ " + plan.total + " weeks planned";
     phaseCount.textContent = plan.phases.length + " phases";
     footerText.textContent = plan.footer;
-    grid.style.setProperty("--cols", plan.phases.length);
+    document.getElementById("boardInner").style.setProperty("--cols", plan.phases.length);
     grid.innerHTML = "";
     plan.phases.forEach(function (_, i) {
       var slot = document.createElement("div");
@@ -712,7 +718,6 @@
       slot.innerHTML = i < revealed ? cardMarkup(active, i, false) : ghostMarkup(i);
       grid.appendChild(slot);
     });
-    bands.style.setProperty("--cols", plan.phases.length);
     bands.innerHTML = "";
     (plan.groups || []).forEach(function (g) {
       var band = document.createElement("div");
