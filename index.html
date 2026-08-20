@@ -226,33 +226,43 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .logos-h {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-bottom: 10px;
+  }
   .logos {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px 12px;
+    gap: 12px 14px;
     margin-bottom: 16px;
   }
   .logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    width: 52px;
+    gap: 5px;
+    width: 74px;
   }
   .logo .tile {
-    width: 40px;
-    height: 40px;
+    width: 58px;
+    height: 58px;
     background: var(--surface-2);
     border: 1px solid var(--line-soft);
-    border-radius: 10px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .logo svg { width: 22px; height: 22px; display: block; }
+  .logo svg { width: 34px; height: 34px; display: block; }
   .logo .lbl {
-    font-size: 9.5px;
+    font-size: 10px;
     line-height: 1.2;
     text-align: center;
     color: var(--ink-faint);
@@ -415,7 +425,7 @@
     {
       title: "Paid Media — API Based",
       weeks: "3–4 weeks",
-      logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"], ["gsc", "Search Console"]],
+      logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"]],
       sections: [
         { h: "Requirements", list: ["Users with credentials for the platforms above who can authenticate connections"] }
       ]
@@ -503,6 +513,7 @@
         '<span class="pill">Phase ' + (i + 1) + "</span>" +
         "<h2>" + p.title + "</h2>" +
         '<p class="weeks">' + p.weeks + "</p>" +
+        '<h3 class="logos-h">Examples</h3>' +
         '<div class="logos">' + p.logos.map(function (l) { return logo(l[0], l[1]); }).join("") + "</div>" +
         '<div class="info">' + info + "</div>" +
       "</article>"
