@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Implementation Plan</title>
-<meta name="description" content="Interactive 17-week Marketing Cloud Intelligence implementation roadmap — four phases from paid-media connections to custom dashboards.">
+<meta name="description" content="Interactive Marketing Cloud Intelligence implementation roadmaps — MI (17 weeks) and Attribution (14 weeks), revealed phase by phase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -73,9 +73,39 @@
     min-height: 100vh;
   }
   .wrap {
-    max-width: 1160px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 52px 24px 64px;
+    padding: 40px 24px 64px;
+  }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 34px;
+  }
+  .tab {
+    appearance: none;
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .tab:hover { border-color: var(--ink-faint); color: var(--ink); }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tab.is-active {
+    background: var(--pill);
+    color: var(--pill-ink);
+    border-color: var(--pill);
   }
 
   /* ---------- Header ---------- */
@@ -140,11 +170,11 @@
   /* ---------- Phase grid ---------- */
   .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    gap: 16px;
     margin-bottom: 34px;
   }
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1060px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 
   .slot { min-height: 340px; display: flex; }
@@ -180,7 +210,7 @@
     border: 1px solid var(--line);
     border-radius: 16px;
     box-shadow: var(--shadow);
-    padding: 0 20px 20px;
+    padding: 0 18px 18px;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -207,7 +237,7 @@
   }
   .card h2 {
     font-family: "Archivo", system-ui, sans-serif;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.005em;
     line-height: 1.25;
@@ -218,9 +248,10 @@
   .card .weeks {
     font-family: "Spline Sans Mono", ui-monospace, monospace;
     font-size: 11.5px;
+    font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--count);
     text-align: center;
     margin: 4px 0 16px;
     font-variant-numeric: tabular-nums;
@@ -374,29 +405,31 @@
 <body>
 <div class="wrap">
 
+  <nav class="tabs" aria-label="Plan selector" id="tabs"></nav>
+
   <header class="masthead">
     <span class="eyebrow">Marketing Cloud Intelligence</span>
-    <h1>MI Implementation Plan</h1>
-    <p class="masthead-sub">Four phases take the rollout from first platform connection to finished dashboards. Reveal the plan one phase at a time.</p>
+    <h1 id="planTitle">MI Implementation Plan</h1>
+    <p class="masthead-sub" id="planSub"></p>
     <div class="week-counter" aria-live="polite">
       <span class="wk-num" id="weekNum">0</span>
-      <span class="wk-total">/ 17 weeks planned</span>
+      <span class="wk-total" id="wkTotal">/ 17 weeks planned</span>
     </div>
-    <p class="masthead-meta">4 phases</p>
+    <p class="masthead-meta" id="phaseCount">4 phases</p>
   </header>
 
   <section class="grid" id="grid" aria-label="Implementation phases" aria-live="polite"></section>
 
   <div class="controls">
     <button class="btn" id="revealBtn" type="button">Next Phase</button>
-    <span class="progress" id="progress">0 of 4 phases revealed</span>
+    <span class="progress" id="progress"></span>
     <span class="done-note" id="doneNote">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      All phases revealed · 17 weeks end to end
+      <span id="doneText">All phases revealed</span>
     </span>
   </div>
 
-  <footer>MI Implementation &middot; Paid media &rarr; Total Connect &rarr; Enrichment &rarr; Dashboards</footer>
+  <footer id="footerText"></footer>
 </div>
 
 <script>
@@ -406,74 +439,158 @@
     meta: '<svg viewBox="0 0 24 24" role="img" aria-label="Meta"><path d="M6.9 7.6c-2.1 0-3.7 2-3.7 4.5s1.4 4.3 3.1 4.3c1.5 0 2.5-1.3 4.4-4.6l1.3-2.1c1.9-3.3 2.9-4.6 4.4-4.6" fill="none" stroke="#0081FB" stroke-width="2.1" stroke-linecap="round"/><path d="M17.1 7.6c2.1 0 3.7 2 3.7 4.5s-1.4 4.3-3.1 4.3c-1.5 0-2.5-1.3-4.4-4.6l-1.3-2.1C10.1 6.4 9.1 5.1 7.6 5.1" fill="none" stroke="#0081FB" stroke-width="2.1" stroke-linecap="round"/></svg>',
     ga4: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Analytics 4"><rect x="15.4" y="3" width="5.6" height="18" rx="2.8" fill="#F9AB00"/><rect x="9.2" y="9.5" width="5.6" height="11.5" rx="2.8" fill="#E37400"/><circle cx="5.8" cy="18.2" r="2.8" fill="#E37400"/></svg>',
     gads: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Ads"><circle cx="5.4" cy="18" r="3.2" fill="#34A853"/><rect x="8.9" y="3.2" width="6.2" height="17.4" rx="3.1" fill="#FBBC04" transform="rotate(-30 12 12)"/><rect x="8.9" y="3.2" width="6.2" height="17.4" rx="3.1" fill="#4285F4" transform="rotate(30 12 12)"/></svg>',
-    gsc: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Search Console"><circle cx="10.2" cy="10.2" r="6" fill="none" stroke="#4285F4" stroke-width="2.4"/><line x1="14.8" y1="14.8" x2="20.4" y2="20.4" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.2" cy="10.2" r="2.2" fill="#FBBC04"/></svg>',
     csv: '<svg viewBox="0 0 24 24" role="img" aria-label="CSV files"><path d="M6 2h8.5L19 6.5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" fill="#1D6F42"/><path d="M14.5 2 19 6.5h-4.5Z" fill="#3C9268"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#fff">CSV</text></svg>',
     s3: '<svg viewBox="0 0 24 24" role="img" aria-label="Amazon S3"><path d="M4.6 6.5h14.8l-1.9 13.1a2.2 2.2 0 0 1-2.2 1.9H8.7a2.2 2.2 0 0 1-2.2-1.9Z" fill="#C8511B"/><ellipse cx="12" cy="6.3" rx="7.4" ry="2.6" fill="#E6683C"/><ellipse cx="12" cy="13.4" rx="3.1" ry="4.6" fill="#F5F0EC" opacity="0.9"/></svg>',
     sheets: '<svg viewBox="0 0 24 24" role="img" aria-label="Google Sheets"><path d="M6 2h8.5L19 6.5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z" fill="#188038"/><path d="M14.5 2 19 6.5h-4.5Z" fill="#4CA96B"/><path d="M8 11h8v7H8Zm0 2.3h8M8 15.7h8M11.2 11v7" stroke="#fff" stroke-width="1" fill="none"/></svg>',
     sftp: '<svg viewBox="0 0 24 24" role="img" aria-label="SFTP"><path d="M2.8 6.2A1.8 1.8 0 0 1 4.6 4.4h4.6l2 2h8.2a1.8 1.8 0 0 1 1.8 1.8v10a1.8 1.8 0 0 1-1.8 1.8H4.6a1.8 1.8 0 0 1-1.8-1.8Z" fill="#4A80B8"/><path d="M12 17v-6m0 0-2.6 2.6M12 11l2.6 2.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     calc: '<svg viewBox="0 0 24 24" role="img" aria-label="Calculated fields"><rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#4A80B8"/><rect x="6.5" y="5" width="11" height="4" rx="1" fill="#DCE8F4"/><g fill="#DCE8F4"><circle cx="8.4" cy="13" r="1.4"/><circle cx="12" cy="13" r="1.4"/><circle cx="15.6" cy="13" r="1.4"/><circle cx="8.4" cy="17.4" r="1.4"/><circle cx="12" cy="17.4" r="1.4"/><circle cx="15.6" cy="17.4" r="1.4"/></g></svg>',
-    flow: '<svg viewBox="0 0 24 24" role="img" aria-label="Patterns and campaign grouping"><rect x="7" y="2.5" width="10" height="5" rx="1.4" fill="#4A80B8"/><rect x="2.5" y="16.5" width="8" height="5" rx="1.4" fill="#5FA173"/><rect x="13.5" y="16.5" width="8" height="5" rx="1.4" fill="#D9924A"/><path d="M12 7.5v4.5M12 12H6.5v4.5M12 12h5.5v4.5" stroke="#8B95A3" stroke-width="1.5" fill="none"/></svg>',
-    dash1: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with bar charts"><rect x="2.5" y="3.5" width="19" height="17" rx="2" fill="none" stroke="#4A80B8" stroke-width="1.7"/><line x1="2.5" y1="7.5" x2="21.5" y2="7.5" stroke="#4A80B8" stroke-width="1.7"/><rect x="6" y="14" width="2.6" height="4.5" fill="#4A80B8"/><rect x="10.7" y="11.5" width="2.6" height="7" fill="#D9924A"/><rect x="15.4" y="13" width="2.6" height="5.5" fill="#5FA173"/></svg>',
-    dash2: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with trend line"><rect x="2.5" y="3.5" width="19" height="17" rx="2" fill="none" stroke="#5FA173" stroke-width="1.7"/><line x1="2.5" y1="7.5" x2="21.5" y2="7.5" stroke="#5FA173" stroke-width="1.7"/><path d="m5.5 17 4-4 3 2.2 5.5-5.2" fill="none" stroke="#D9924A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="10" r="1.4" fill="#D9924A"/></svg>'
+    flow: '<svg viewBox="0 0 24 24" role="img" aria-label="Groupings"><rect x="7" y="2.5" width="10" height="5" rx="1.4" fill="#4A80B8"/><rect x="2.5" y="16.5" width="8" height="5" rx="1.4" fill="#5FA173"/><rect x="13.5" y="16.5" width="8" height="5" rx="1.4" fill="#D9924A"/><path d="M12 7.5v4.5M12 12H6.5v4.5M12 12h5.5v4.5" stroke="#8B95A3" stroke-width="1.5" fill="none"/></svg>',
+    dash1: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with bar charts"><rect x="1.8" y="2.6" width="20.4" height="18.8" rx="2.2" fill="none" stroke="#4A80B8" stroke-width="1.9"/><path d="M1.8 7.4h20.4" stroke="#4A80B8" stroke-width="1.9"/><rect x="5.2" y="14" width="3.2" height="5.4" fill="#4A80B8"/><rect x="10.4" y="11" width="3.2" height="8.4" fill="#D9924A"/><rect x="15.6" y="12.6" width="3.2" height="6.8" fill="#5FA173"/></svg>',
+    dash2: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard with trend line"><rect x="1.8" y="2.6" width="20.4" height="18.8" rx="2.2" fill="none" stroke="#5FA173" stroke-width="1.9"/><path d="M1.8 7.4h20.4" stroke="#5FA173" stroke-width="1.9"/><path d="m4.8 18 4.4-4.4 3.2 2.4 6.4-6" fill="none" stroke="#D9924A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.8" cy="10" r="1.5" fill="#D9924A"/></svg>',
+    sfdc: '<svg viewBox="0 0 24 24" role="img" aria-label="Salesforce SDK"><path d="M18.5 10.2a4.6 4.6 0 0 0-8.6-1.9 3.8 3.8 0 0 0-5.9 3.2v.2A3.5 3.5 0 0 0 4.7 18.4h12.9a4.1 4.1 0 0 0 .9-8.2Z" fill="#00A1E0"/></svg>',
+    code: '<svg viewBox="0 0 24 24" role="img" aria-label="External SDK"><path d="m8.2 7.2-4.7 4.8 4.7 4.8M15.8 7.2l4.7 4.8-4.7 4.8" stroke="#4A80B8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m13.4 5.5-2.8 13" stroke="#D9924A" stroke-width="2" stroke-linecap="round"/></svg>',
+    web: '<svg viewBox="0 0 24 24" role="img" aria-label="Website code updates"><rect x="1.8" y="3.2" width="20.4" height="17.6" rx="2.2" fill="none" stroke="#4A80B8" stroke-width="1.9"/><path d="M1.8 8h20.4" stroke="#4A80B8" stroke-width="1.9"/><circle cx="4.9" cy="5.6" r="0.9" fill="#4A80B8"/><circle cx="7.7" cy="5.6" r="0.9" fill="#4A80B8"/><path d="m9 12.4-2.4 2.4L9 17.2M15 12.4l2.4 2.4L15 17.2" stroke="#D9924A" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    app: '<svg viewBox="0 0 24 24" role="img" aria-label="App code updates"><rect x="6.2" y="1.8" width="11.6" height="20.4" rx="2.6" fill="none" stroke="#5FA173" stroke-width="1.9"/><path d="M10.4 4.4h3.2" stroke="#5FA173" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="18.8" r="1.2" fill="#5FA173"/><path d="m10.6 9.4-1.8 1.8 1.8 1.8M13.4 9.4l1.8 1.8-1.8 1.8" stroke="#D9924A" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    stream: '<svg viewBox="0 0 24 24" role="img" aria-label="Data streams"><path d="M2.5 7.2c3.2-2.6 6.3 2.6 9.5 0s6.3 2.6 9.5 0M2.5 12.5c3.2-2.6 6.3 2.6 9.5 0s6.3 2.6 9.5 0M2.5 17.8c3.2-2.6 6.3 2.6 9.5 0s6.3 2.6 9.5 0" stroke="#4A80B8" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>',
+    pulse: '<svg viewBox="0 0 24 24" role="img" aria-label="Engagement signals"><path d="M2.2 12.2h4.2L9 5.8l4.6 12.4 2.6-6h5.6" stroke="#5FA173" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    funnel: '<svg viewBox="0 0 24 24" role="img" aria-label="Conversion signals"><path d="M3.2 3.8h17.6l-6.6 8.2v6.6l-4.4 2.6v-9.2Z" fill="#D9924A"/></svg>',
+    sliders: '<svg viewBox="0 0 24 24" role="img" aria-label="Dashboard customization"><path d="M3.5 7h17M3.5 12h17M3.5 17h17" stroke="#4A80B8" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="7" r="2.4" fill="#D9924A"/><circle cx="15.5" cy="12" r="2.4" fill="#D9924A"/><circle cx="7.5" cy="17" r="2.4" fill="#D9924A"/></svg>'
   };
 
   function logo(key, label) {
     return '<span class="logo"><span class="tile">' + LOGOS[key] + '</span><span class="lbl">' + label + "</span></span>";
   }
 
-  var PHASES = [
+  var PLANS = [
     {
-      title: "Paid Media — API Based",
-      weeks: "3–4 weeks",
-      logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"]],
-      sections: [
-        { h: "Required", list: ["Users with credentials for the platforms above who can authenticate connections"] }
+      label: "MI",
+      title: "MI Implementation Plan",
+      sub: "Four phases take the rollout from first platform connection to finished dashboards. Reveal the plan one phase at a time.",
+      total: 17,
+      cum: [4, 8, 12, 17],
+      footer: "MI Implementation · Paid media → Total Connect → Enrichment → Dashboards",
+      phases: [
+        {
+          title: "Paid Media — API Based",
+          weeks: "3–4 weeks",
+          logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"]],
+          sections: [
+            { h: "Required", list: ["Users with credentials for the platforms above who can authenticate connections"] }
+          ]
+        },
+        {
+          title: "Paid Media — Total Connect",
+          weeks: "3–4 weeks",
+          logos: [["csv", "CSV files"], ["s3", "S3"], ["sheets", "Google Sheets"], ["sftp", "SFTP"]],
+          sections: [
+            { h: "Required", list: [
+              "Users with an understanding of these data sources and their structures",
+              "Data Cloud Architect permissions",
+              "Permissions to storage and/or file transfer services"
+            ] }
+          ]
+        },
+        {
+          title: "Enrichment / Patterns / Anchor Campaigns / Calculated Fields",
+          weeks: "4 weeks",
+          logos: [["calc", "Calculations"], ["flow", "Groupings"]],
+          sections: [
+            { h: "Required", list: ["Data specialists — those who know your naming conventions and governance, with an opinion on the logic for grouping your campaigns"] }
+          ]
+        },
+        {
+          title: "Custom Dashboards",
+          weeks: "3–5 weeks",
+          logos: [["dash1", "Dashboards"], ["dash2", "Reports"]],
+          sections: [
+            { h: "Required", list: ["Those who define how data is visualized and consumed"] }
+          ]
+        }
       ]
     },
     {
-      title: "Paid Media — Total Connect",
-      weeks: "3–4 weeks",
-      logos: [["csv", "CSV files"], ["s3", "S3"], ["sheets", "Google Sheets"], ["sftp", "SFTP"]],
-      sections: [
-        { h: "Required", list: [
-          "Users with an understanding of these data sources and their structures",
-          "Data Cloud Architect permissions",
-          "Permissions to storage and/or file transfer services"
-        ] }
-      ]
-    },
-    {
-      title: "Enrichment / Patterns / Anchor Campaigns / Calculated Fields",
-      weeks: "4 weeks",
-      logos: [["calc", "Calculations"], ["flow", "Groupings"]],
-      sections: [
-        { h: "Required", list: ["Data specialists — those who know your naming conventions and governance, with an opinion on the logic for grouping your campaigns"] }
-      ]
-    },
-    {
-      title: "Custom Dashboards",
-      weeks: "3–5 weeks",
-      logos: [["dash1", "Dashboards"], ["dash2", "Reports"]],
-      sections: [
-        { h: "Required", list: ["Those who define how data is visualized and consumed"] }
+      label: "Attribution",
+      title: "Attribution Implementation Plan",
+      sub: "Five phases take attribution from SDK decision through Data Cloud and MI configuration to customized dashboards.",
+      total: 14,
+      cum: [2, 6, 10, 12, 14],
+      footer: "Attribution Implementation · SDK decision → SDK implementation → Data Cloud → MI → Tweaks",
+      phases: [
+        {
+          title: "Solution Overview + SDK Decision",
+          weeks: "2 weeks",
+          logos: [["sfdc", "Salesforce SDK"], ["ga4", "GA4"], ["code", "External SDK"]],
+          sections: [
+            { h: "Required", list: ["Marketing decision makers", "Website coders"] }
+          ]
+        },
+        {
+          title: "SDK Implementation",
+          weeks: "3–4 weeks",
+          logos: [["web", "Website updates"], ["app", "App updates"]],
+          sections: [
+            { h: "Required", list: ["Website coders + other relevant technical personas"] }
+          ]
+        },
+        {
+          title: "Data Cloud Configuration",
+          weeks: "4 weeks",
+          logos: [["stream", "Data Streams"], ["flow", "Schema"], ["pulse", "Engagement Signals"]],
+          sections: [
+            { h: "Required", list: ["Website coders + other relevant technical personas"] }
+          ]
+        },
+        {
+          title: "Configuration in MI",
+          weeks: "2 weeks",
+          logos: [["pulse", "Engagement signals"], ["funnel", "Conversion signals"]],
+          sections: [
+            { h: "Required", list: ["Marketing Managers", "Data Specialists"] }
+          ]
+        },
+        {
+          title: "Additional Tweaks",
+          weeks: "2 weeks",
+          logos: [["dash1", "Dashboards"], ["sliders", "Customization"]],
+          sections: [
+            { h: "Required", list: ["Marketing Managers", "Data Specialists"] }
+          ]
+        }
       ]
     }
   ];
 
-  var CUM_WEEKS = [4, 8, 12, 17];
+  var tabs = document.getElementById("tabs");
   var grid = document.getElementById("grid");
   var revealBtn = document.getElementById("revealBtn");
   var progress = document.getElementById("progress");
   var doneNote = document.getElementById("doneNote");
+  var doneText = document.getElementById("doneText");
   var weekNum = document.getElementById("weekNum");
+  var wkTotal = document.getElementById("wkTotal");
+  var planTitle = document.getElementById("planTitle");
+  var planSub = document.getElementById("planSub");
+  var phaseCount = document.getElementById("phaseCount");
+  var footerText = document.getElementById("footerText");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revealed = 0;
+
+  var active = 0;
+  var revealedByPlan = PLANS.map(function () { return 0; });
   var shownWeeks = 0;
   var countTimer = null;
 
-  function setWeeks(target) {
+  PLANS.forEach(function (p, i) {
+    var t = document.createElement("button");
+    t.type = "button";
+    t.className = "tab";
+    t.textContent = p.label;
+    t.addEventListener("click", function () { switchPlan(i); });
+    tabs.appendChild(t);
+  });
+
+  function setWeeks(target, instant) {
     if (countTimer) { clearInterval(countTimer); countTimer = null; }
-    if (reduceMotion || target <= shownWeeks) {
+    if (instant || reduceMotion || target <= shownWeeks) {
       shownWeeks = target;
       weekNum.textContent = target;
       return;
@@ -490,16 +607,12 @@
     }, 120);
   }
 
-  PHASES.forEach(function (p, i) {
-    var slot = document.createElement("div");
-    slot.className = "slot";
-    slot.innerHTML =
-      '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
-    grid.appendChild(slot);
-  });
+  function ghostMarkup(i) {
+    return '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
+  }
 
-  function cardMarkup(i) {
-    var p = PHASES[i];
+  function cardMarkup(planIdx, i, isNew) {
+    var p = PLANS[planIdx].phases[i];
     var info = p.sections.map(function (s) {
       var body = s.text
         ? "<p>" + s.text + "</p>"
@@ -507,7 +620,7 @@
       return "<div>" + (s.h ? "<h3>" + s.h + "</h3>" : "") + body + "</div>";
     }).join("");
     return (
-      '<article class="card is-new">' +
+      '<article class="card' + (isNew ? " is-new" : "") + '">' +
         '<span class="pill">Phase ' + (i + 1) + "</span>" +
         "<h2>" + p.title + "</h2>" +
         '<p class="weeks">' + p.weeks + "</p>" +
@@ -519,10 +632,13 @@
   }
 
   function updateControls() {
-    progress.textContent = revealed + " of 4 phases revealed";
-    if (revealed >= PHASES.length) {
+    var plan = PLANS[active];
+    var revealed = revealedByPlan[active];
+    progress.textContent = revealed + " of " + plan.phases.length + " phases revealed";
+    if (revealed >= plan.phases.length) {
       revealBtn.textContent = "Start over";
       revealBtn.classList.add("btn-ghost");
+      doneText.textContent = "All phases revealed · " + plan.total + " weeks end to end";
       doneNote.style.display = "inline-flex";
     } else {
       revealBtn.textContent = "Next Phase";
@@ -531,29 +647,52 @@
     }
   }
 
-  function reset() {
-    revealed = 0;
-    var slots = grid.children;
-    for (var i = 0; i < slots.length; i++) {
-      slots[i].innerHTML =
-        '<div class="ghost"><span class="g-num">' + (i + 1) + '</span><span class="g-lbl">Phase ' + (i + 1) + "</span></div>";
+  function renderPlan() {
+    var plan = PLANS[active];
+    var revealed = revealedByPlan[active];
+    planTitle.textContent = plan.title;
+    planSub.textContent = plan.sub;
+    wkTotal.textContent = "/ " + plan.total + " weeks planned";
+    phaseCount.textContent = plan.phases.length + " phases";
+    footerText.textContent = plan.footer;
+    grid.style.setProperty("--cols", plan.phases.length);
+    grid.innerHTML = "";
+    plan.phases.forEach(function (_, i) {
+      var slot = document.createElement("div");
+      slot.className = "slot";
+      slot.innerHTML = i < revealed ? cardMarkup(active, i, false) : ghostMarkup(i);
+      grid.appendChild(slot);
+    });
+    var tabEls = tabs.children;
+    for (var i = 0; i < tabEls.length; i++) {
+      tabEls[i].classList.toggle("is-active", i === active);
+      tabEls[i].setAttribute("aria-pressed", i === active ? "true" : "false");
     }
-    setWeeks(0);
+    setWeeks(revealed === 0 ? 0 : plan.cum[revealed - 1], true);
     updateControls();
   }
 
+  function switchPlan(i) {
+    if (i === active) return;
+    active = i;
+    renderPlan();
+  }
+
   revealBtn.addEventListener("click", function () {
-    if (revealed >= PHASES.length) {
-      reset();
+    var plan = PLANS[active];
+    var revealed = revealedByPlan[active];
+    if (revealed >= plan.phases.length) {
+      revealedByPlan[active] = 0;
+      renderPlan();
       return;
     }
-    grid.children[revealed].innerHTML = cardMarkup(revealed);
-    setWeeks(CUM_WEEKS[revealed]);
-    revealed++;
+    grid.children[revealed].innerHTML = cardMarkup(active, revealed, true);
+    setWeeks(plan.cum[revealed], false);
+    revealedByPlan[active] = revealed + 1;
     updateControls();
   });
 
-  updateControls();
+  renderPlan();
 </script>
 </body>
 </html>
