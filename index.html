@@ -427,7 +427,7 @@
       weeks: "3–4 weeks",
       logos: [["linkedin", "LinkedIn"], ["meta", "Meta"], ["ga4", "GA4"], ["gads", "Google Ads"]],
       sections: [
-        { h: "Requirements", list: ["Users with credentials for the platforms above who can authenticate connections"] }
+        { h: "Required", list: ["Users with credentials for the platforms above who can authenticate connections"] }
       ]
     },
     {
@@ -435,7 +435,7 @@
       weeks: "3–4 weeks",
       logos: [["csv", "CSV files"], ["s3", "S3"], ["sheets", "Google Sheets"], ["sftp", "SFTP"]],
       sections: [
-        { h: "Requirements", list: [
+        { h: "Required", list: [
           "Users with an understanding of these data sources and their structures",
           "Data Cloud Architect permissions",
           "Permissions to storage and/or file transfer services"
@@ -447,8 +447,8 @@
       weeks: "4 weeks",
       logos: [["calc", "Calculations"], ["flow", "Groupings"]],
       sections: [
-        { h: "Action", text: "Creating calculations on our SDM." },
-        { h: "Requirements", list: ["Data specialists — those who know your naming conventions and governance, with an opinion on the logic for grouping your campaigns"] }
+        { text: "Creating calculations on our SDM." },
+        { h: "Required", list: ["Data specialists — those who know your naming conventions and governance, with an opinion on the logic for grouping your campaigns"] }
       ]
     },
     {
@@ -456,8 +456,8 @@
       weeks: "3–5 weeks",
       logos: [["dash1", "Dashboards"], ["dash2", "Reports"]],
       sections: [
-        { h: "Action", text: "Building required dashboards." },
-        { h: "Requirements", list: ["Those who define how data is visualized and consumed"] }
+        { text: "Building required dashboards." },
+        { h: "Required", list: ["Those who define how data is visualized and consumed"] }
       ]
     }
   ];
@@ -506,7 +506,7 @@
       var body = s.text
         ? "<p>" + s.text + "</p>"
         : "<ul>" + s.list.map(function (li) { return "<li>" + li + "</li>"; }).join("") + "</ul>";
-      return "<div><h3>" + s.h + "</h3>" + body + "</div>";
+      return "<div>" + (s.h ? "<h3>" + s.h + "</h3>" : "") + body + "</div>";
     }).join("");
     return (
       '<article class="card is-new">' +
